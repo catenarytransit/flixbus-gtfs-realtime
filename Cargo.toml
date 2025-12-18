@@ -1,0 +1,18 @@
+[package]
+name = "flixbus-gtfs-realtime"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+gtfs-realtime = "0.1"
+gtfs-structures = "0.43"
+reqwest = { version = "0.11", features = ["json", "blocking"] } # using blocking for simplicity initially, or async if preferred? Plan said tokio, so let's stick to async
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+uuid = { version = "1.0", features = ["serde", "v4"] }
+url = "2.2"
+futures = "0.3"
+prost = "0.11" # likely needed for gtfs-realtime if we build messages manually or just depend on the crate
+
