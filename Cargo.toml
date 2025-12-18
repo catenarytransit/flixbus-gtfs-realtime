@@ -1,6 +1,6 @@
 [package]
 name = "flixbus-gtfs-realtime"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Flixbus API conversion to GTFS Realtime"
 license = "MIT"
@@ -8,14 +8,14 @@ authors = ["Kyler Chin <kyler@catenarymaps.org>"]
 
 [dependencies]
 chrono = { version = "0.4", features = ["serde"] }
-gtfs-realtime = "0.1"
-gtfs-structures = "0.43"
-reqwest = { version = "0.11", features = ["json", "blocking"] } # using blocking for simplicity initially, or async if preferred? Plan said tokio, so let's stick to async
+gtfs-realtime = "0.2"
+gtfs-structures = "0.46"
+reqwest = { version = "0.12", features = ["json", "blocking"] } 
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 tokio = { version = "1", features = ["full"] }
-uuid = { version = "1.0", features = ["serde", "v4"] }
-url = "2.2"
+uuid = { version = "1.19", features = ["serde", "v4"] }
+url = "2.5"
 futures = "0.3"
-prost = "0.11" # likely needed for gtfs-realtime if we build messages manually or just depend on the crate
+prost = "0.14" 
 

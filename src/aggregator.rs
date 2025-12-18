@@ -134,6 +134,7 @@ impl Aggregator {
                     gtfs_realtime_version: "2.0".to_string(),
                     incrementality: None,
                     timestamp: Some(timestamp),
+                    feed_version: None,
                 },
                 entity: vp_entities,
             },
@@ -142,6 +143,7 @@ impl Aggregator {
                     gtfs_realtime_version: "2.0".to_string(),
                     incrementality: None,
                     timestamp: Some(timestamp),
+                    feed_version: None,
                 },
                 entity: tu_entities,
             },
@@ -247,6 +249,7 @@ impl Aggregator {
                             time: Some(a.scheduled.timestamp()),
                             delay: None,
                             uncertainty: None,
+                            scheduled_time: None,
                         });
                 let departure =
                     c.departure
@@ -255,6 +258,7 @@ impl Aggregator {
                             time: Some(d.scheduled.timestamp()),
                             delay: None,
                             uncertainty: None,
+                            scheduled_time: None,
                         });
 
                 gtfs_realtime::trip_update::StopTimeUpdate {

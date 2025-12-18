@@ -23,6 +23,7 @@ pub fn build_feed(matches: Vec<(MatchResult, FlixTripUpdate)>) -> FeedMessage {
                     delay: None, // Could calculate delay if we have scheduled vs actual
                     time: Some(arr.scheduled.timestamp()),
                     uncertainty: None,
+                    scheduled_time: None,
                 });
             }
 
@@ -32,6 +33,7 @@ pub fn build_feed(matches: Vec<(MatchResult, FlixTripUpdate)>) -> FeedMessage {
                     delay: None,
                     time: Some(dep.scheduled.timestamp()),
                     uncertainty: None,
+                    scheduled_time: None,
                 });
             }
 
@@ -93,6 +95,7 @@ pub fn build_feed(matches: Vec<(MatchResult, FlixTripUpdate)>) -> FeedMessage {
             gtfs_realtime_version: "2.0".to_string(),
             incrementality: None,
             timestamp: Some(Utc::now().timestamp() as u64),
+            feed_version: None,
         },
         entity: entities,
     }
