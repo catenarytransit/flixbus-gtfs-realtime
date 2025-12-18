@@ -36,7 +36,7 @@ impl Aggregator {
     pub async fn fetch_all_live_data(
         &self,
         concurrency: usize,
-    ) -> Result<FlixbusResponse, Box<dyn Error>> {
+    ) -> Result<FlixbusResponse, Box<dyn Error + Sync + Send>> {
         // 1. List all stops
         let stop_ids: Vec<Uuid> = self
             .gtfs
