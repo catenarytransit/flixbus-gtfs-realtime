@@ -2,6 +2,9 @@
 name = "flixbus-gtfs-realtime"
 version = "0.1.0"
 edition = "2024"
+description = "Flixbus API conversion to GTFS Realtime"
+license = "MIT"
+authors = ["Kyler Chin <kyler@catenarymaps.org>"]
 
 [dependencies]
 chrono = { version = "0.4", features = ["serde"] }
