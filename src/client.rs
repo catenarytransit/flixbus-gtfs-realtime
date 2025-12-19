@@ -14,9 +14,42 @@ pub struct FlixbusClient {
 
 impl FlixbusClient {
     pub fn new() -> Self {
-        Self {
-            client: Client::new(),
-        }
+        let mut headers = reqwest::header::HeaderMap::new();
+        headers.insert(
+            "Accept",
+            "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+                .parse()
+                .unwrap(),
+        );
+        headers.insert(
+            "Accept-Language",
+            "en-CA,en-US;q=0.7,en;q=0.3".parse().unwrap(),
+        );
+        headers.insert("Cache-Control", "no-cache".parse().unwrap());
+        headers.insert("DNT", "1".parse().unwrap());
+        headers.insert("Pragma", "no-cache".parse().unwrap());
+        headers.insert("Priority", "u=0, i".parse().unwrap());
+        headers.insert("Connection", "keep-alive".parse().unwrap());
+        headers.insert("Sec-Fetch-Dest", "document".parse().unwrap());
+        headers.insert("Sec-Fetch-Mode", "navigate".parse().unwrap());
+        headers.insert("Sec-Fetch-Site", "none".parse().unwrap());
+        headers.insert("Sec-Fetch-User", "?1".parse().unwrap());
+        headers.insert("Sec-GPC", "1".parse().unwrap());
+        headers.insert("Upgrade-Insecure-Requests", "1".parse().unwrap());
+        headers.insert(
+            "User-Agent",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:146.0) Gecko/20100101 Firefox/146.0"
+                .parse()
+                .unwrap(),
+        );
+
+        let client = Client::builder()
+            .default_headers(headers)
+            .cookie_store(true)
+            .build()
+            .expect("Failed to build HTTP client");
+
+        Self { client }
     }
 
     pub async fn fetch_departures(

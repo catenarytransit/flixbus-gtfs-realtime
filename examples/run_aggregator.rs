@@ -4,7 +4,7 @@ use gtfs_structures::Gtfs;
 use std::error::Error;
 
 #[tokio::main]
-async fn main() -> Result<(), Box<dyn Error>> {
+async fn main() -> Result<(), Box<dyn Error + Sync + Send>> {
     // 1. Load GTFS
     let gtfs_path = "gtfs_generic_us.zip";
     if !std::path::Path::new(gtfs_path).exists() {

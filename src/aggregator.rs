@@ -60,8 +60,8 @@ impl Aggregator {
                     // Fetch departures to get IDs
                     match client.fetch_departures(stop_id, now, to).await {
                         Ok(resp) => Some(resp.rides),
-                        Err(_) => {
-                            // eprintln!("Failed to fetch stop {}: {}", stop_id, e);
+                        Err(e) => {
+                            eprintln!("Failed to fetch stop {}: {}", stop_id, e);
                             None
                         }
                     }
