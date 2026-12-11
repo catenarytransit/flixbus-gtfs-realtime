@@ -1,6 +1,6 @@
 [package]
 name = "flixbus-gtfs-realtime"
-version = "0.1.3"
+version = "0.2.0"
 edition = "2024"
 description = "Flixbus API conversion to GTFS Realtime"
 license = "MIT"
@@ -9,7 +9,7 @@ authors = ["Kyler Chin <kyler@catenarymaps.org>"]
 [dependencies]
 chrono = { version = "0.4", features = ["serde"] }
 gtfs-realtime = "0.2"
-gtfs-structures = "0.46"
+gtfs-structures = "0.52.0"
 reqwest = { version = "0.12", features = [
     "json",
     "blocking",
